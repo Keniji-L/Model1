@@ -17,3 +17,27 @@ GET {{Model1_HostAddress}}/system/api/restaurant/list?pageNum=2&pageSize=2
 GET {{Model1_HostAddress}}/system/api/restaurant/detail?restaurantId=3
 
 ###
+
+@pageNum=0
+@pageSize=0
+@spotName=string
+@address=string
+GET {{Model1_HostAddress}}/system/api/scenicSpot/list?pageNum={{pageNum}}&pageSize={{pageSize}}&spotName={{spotName}}&address={{address}}
+
+###
+
+GET {{Model1_HostAddress}}/system/api/scenicSpot/list?pageNum={{pageNum}}&pageSize={{pageSize}}&spotName={{spotName}}&address={{address}}
+
+###
+
+GET {{Model1_HostAddress}}/system/api/scenicSpot/list?pageNum={{pageNum}}&pageSize={{pageSize}}&spotName={{spotName}}&address={{address}}
+
+###
+
+GET {{Model1_HostAddress}}/system/api/scenicSpot/list?pageNum={{pageNum}}&pageSize={{pageSize}}&spotName={{spotName}}&address={{address}}
+
+###
+
+GET {{Model1_HostAddress}}/system/api/scenicSpot/list
+
+###

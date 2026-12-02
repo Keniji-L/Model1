@@ -15,7 +15,7 @@ public class RestarantController(MapDbContext db) : ControllerBase
             q = q.Where(z => z.RestaurantType == restaurantType);
 
         var total = q.Count();
-        var rows = q.Skip((pageNum - 1) * pageSize).Take(pageSize).ToList().Select(x =>
+        var rows = q.OrderBy(x=>x.RestaurantId).Skip((pageNum - 1) * pageSize).Take(pageSize).ToList().Select(x =>
             new
             {
                 x.RestaurantId,
@@ -34,7 +34,7 @@ public class RestarantController(MapDbContext db) : ControllerBase
 
         return ApiResult.Ok(new { total, rows });
     }
-    [HttpGet("system/api/restaurant/detail")]
+    [HttpGet("system/api/restaurant/{restaurantid}")]
     public ApiResult Detail(int restaurantId)
     {
         var r = db.Restaurants.FirstOrDefault(x => x.RestaurantId == restaurantId);
@@ -55,11 +55,12 @@ public class RestarantController(MapDbContext db) : ControllerBase
             r.ImageUrl,
             r.Description,
             r.Distance,
-            bussinessType = "restaurant"
+            businessType = "restaurant"
 
 
         });
 
     }
+
 }
 
