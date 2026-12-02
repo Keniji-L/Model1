@@ -12,3 +12,8 @@ GET {{Model1_HostAddress}}/system/api/restaurant/list
 GET {{Model1_HostAddress}}/system/api/restaurant/list?pageNum=2&pageSize=2
 
 ###
+
+@restaurantId=0
+GET {{Model1_HostAddress}}/system/api/restaurant/detail?restaurantId=3
+
+###

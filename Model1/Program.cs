@@ -2,6 +2,7 @@
 
 using Microsoft.EntityFrameworkCore;
 using Model1.Models;
+using System.Text.Json;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -9,7 +10,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 
 
-builder.Services.AddControllers();
+builder.Services.AddControllers().AddJsonOptions(z=>z.JsonSerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.CamelCase);
 builder.Services.AddDbContext<MapDbContext>(z => z.UseSqlServer(builder.Configuration.GetConnectionString("MapDB")));
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
